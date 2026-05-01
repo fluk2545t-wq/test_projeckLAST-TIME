@@ -1,0 +1,4 @@
+id,asset_id,name,model,category,total,available,damaged,remark,image
+1,IT-001,Laptop Dell Latitude,7490,คอมพิวเตอร์,5,5,0,-,items_images/laptop.jpg
+2,IT-002,Projector Epson,EB-X05,อุปกรณ์นำเสนอ,2,2,0,-,items_images/projector.jpg
+3,IT-003,iPad Air,Gen 5,แท็บเล็ต,10,10,0,-,items_images/ipad.jpg

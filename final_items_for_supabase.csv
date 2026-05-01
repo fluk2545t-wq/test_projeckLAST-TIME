@@ -1,0 +1,14 @@
+id,asset_id,name,model,category,total,available,damaged,remark,image
+1,D1 - 40,ชุดทดลองวงจรดิจิตอล,NX - 100 PLUS,ชุดทดลอง,40,40,0,-,items_images/digital_lab.jpg
+2,PS1 - 120,ชุดเพาเวอร์ซับพลาย สำหรับชุดทดลองตอบสนอง,EPS3010S,อุปกรณ์จ่ายไฟ,120,115,5,"PS37,57,87 ส่งซ่อม, PS117,118 ชำรุด",items_images/power_supply.jpg
+3,OSC1 - 40,เครื่อง Digital Storage Oscilloscope,DS05102BMT,เครื่องมือวัด,40,40,0,-,items_images/oscilloscope.jpg
+4,DEL1-1 - 40,ชุดทดลองวงจรตอบสนองความถี่ไฟฟ้ากระแสตรง,MAX - 01,ชุดทดลอง,40,40,0,-,items_images/dc_lab.jpg
+5,1 - 34,ET - BOARD V6.0,Z80 MCS51,ไมโครคอนโทรลเลอร์,34,34,0,-,items_images/et_board.jpg
+6,DEL1 - 40,ชุดทดลองวงจรตอบสนองความถี่ไฟฟ้ากระแสสลับ,MDX - 02,ชุดทดลอง,40,40,0,-,items_images/ac_lab.jpg
+7,DM1 - 40,มัลติมิเตอร์,UNI-T UT33D,เครื่องมือวัด,40,38,2,D7,23 ชำรุด,items_images/multimeter.jpg
+8,M1 - 40,มัลติมิเตอร์,YX - 361TR,เครื่องมือวัด,40,37,3,"M7,28,35 ส่งซ่อม",items_images/multimeter_analog.jpg
+9,1 - 40,ชุดทดลองวงจรอิเล็กทรอนิกส์,-,ชุดทดลอง,40,40,0,-,items_images/electronic_lab.jpg
+10,1 - 40,ชุดทดลองวงจรไฟฟ้ากระแสตรง,-,ชุดทดลอง,40,40,0,-,items_images/dc_circuit_lab.jpg
+11,1 - 40,ชุดทดลองวงจรไฟฟ้ากระแสสลับ,-,ชุดทดลอง,40,40,0,-,items_images/ac_circuit_lab.jpg
+12,A1 - 60,ชุดทดลอง Arduino,-,ไมโครคอนโทรลเลอร์,60,59,1,A60 ชำรุด,items_images/arduino_lab.jpg
+13,1-100,โฟโต้บอร์ด,-,อุปกรณ์อิเล็กทรอนิกส์,100,100,0,-,items_images/photoboard.jpg

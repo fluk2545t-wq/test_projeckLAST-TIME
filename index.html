@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel & Room Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=1.2">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sarabun:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Global Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <p id="loading-text">กำลังดำเนินการ...</p>
+            </div>
+        </div>
+
+        <!-- Auth View -->
+        <div id="auth-view" class="view active">
+            <div class="auth-container">
+                <div class="auth-card glass">
+                    <div class="auth-header">
+                        <img src="imageslogo/logocommuu.png" alt="Logo" class="brand-icon"
+                            style="width: 90px; height: auto;">
+                        <h1>ยินดีต้อนรับ</h1>
+                        <p>กรุณาเข้าสู่ระบบเพื่อใช้งาน</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">ชื่อผู้ใช้</label>
+                            <input type="text" id="username" name="username" placeholder="Username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">รหัสผ่าน</label>
+                            <input type="password" id="password" name="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">เข้าสู่ระบบ</button>
+                        <button type="button" id="go-to-register"
+                            class="btn btn-secondary btn-block mt-1">สมัครสมาชิก</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register View -->
+        <div id="register-view" class="view">
+            <div class="auth-container">
+                <div class="auth-card" style="width: 600px;">
+                    <div class="auth-header">
+                        <i class="fa-solid fa-user-plus brand-icon"></i>
+                        <h1>สร้างบัญชีใหม่</h1>
+                        <p>กรุณากรอกข้อมูลส่วนตัวเพื่อเข้าใช้งานระบบ</p>
+                    </div>
+                    <form id="register-form" autocomplete="off">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="reg-prefix">คำนำหน้า</label>
+                                <select id="reg-prefix" required>
+                                    <option value="">--เลือกคำนำหน้า--</option>
+                                    <option value="นาย">นาย</option>
+                                    <option value="นาง">นาง</option>
+                                    <option value="นางสาว">นางสาว</option>
+                                    <option value="นจอ.">นจอ.</option>
+                                    <option value="จ.ต.">จ.ต.</option>
+                                    <option value="จ.ต.หญิง">จ.ต.หญิง</option>
+                                    <option value="จ.ท.">จ.ท.</option>
+                                    <option value="จ.ท.หญิง">จ.ท.หญิง</option>
+                                    <option value="จ.อ.">จ.อ.</option>
+                                    <option value="จ.อ.หญิง">จ.อ.หญิง</option>
+                                    <option value="พ.อ.ต.">พ.อ.ต.</option>
+                                    <option value="พ.อ.ต.หญิง">พ.อ.ต.หญิง</option>
+                                    <option value="พ.อ.ท.">พ.อ.ท.</option>
+                                    <option value="พ.อ.ท.หญิง">พ.อ.ท.หญิง</option>
+                                    <option value="พ.อ.อ.">พ.อ.อ.</option>
+                                    <option value="พ.อ.อ.หญิง">พ.อ.อ.หญิง</option>
+                                    <option value="ร.ต.">ร.ต.</option>
+                                    <option value="ร.ต.หญิง">ร.ต.หญิง</option>
+                                    <option value="ร.ท.">ร.ท.</option>
+                                    <option value="ร.ท.หญิง">ร.ท.หญิง</option>
+                                    <option value="ร.อ.">ร.อ.</option>
+                                    <option value="ร.อ.หญิง">ร.อ.หญิง</option>
+                                    <option value="น.ต.">น.ต.</option>
+                                    <option value="น.ต.หญิง">น.ต.หญิง</option>
+                                    <option value="น.ท.">น.ท.</option>
+                                    <option value="น.ท.หญิง">น.ท.หญิง</option>
+                                    <option value="น.อ.">น.อ.</option>
+                                    <option value="น.อ.หญิง">น.อ.หญิง</option>
+                                    <option value="พล.อ.ต.">พล.อ.ต.</option>
+                                    <option value="พล.อ.ท.">พล.อ.ท.</option>
+                                    <option value="พล.อ.อ.">พล.อ.อ.</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-fullname">ชื่อ-นามสกุล</label>
+                                <input type="text" id="reg-fullname" autocomplete="off" maxlength="50" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-username">Username</label>
+                            <input type="text" id="reg-username" autocomplete="off" maxlength="20" required>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="reg-password">รหัสผ่าน</label>
+                                <input type="password" id="reg-password" autocomplete="new-password" maxlength="20"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-confirm-password">ยืนยันรหัสผ่าน</label>
+                                <input type="password" id="reg-confirm-password" autocomplete="new-password"
+                                    maxlength="20" required>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="reg-phone">เบอร์ส่วนตัว</label>
+                                <input type="tel" id="reg-phone" maxlength="20" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Email</label>
+                                <input type="email" id="reg-email" maxlength="50" required>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="reg-position">ดำรงตำแหน่ง</label>
+                                <input type="text" id="reg-position" maxlength="40" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-role">ประเภทผู้ใช้งาน</label>
+                                <select id="reg-role" required>
+                                    <option value="user">ครูผู้สอน</option>
+                                    <option value="student">นักเรียนจ่าอากาศ</option>
+                                    <option value="engineering">วิศวกร</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-dept">กรม</label>
+                            <input type="text" id="reg-dept" maxlength="20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-profile-pic">รูปโปรไฟล์ (ไม่บังคับ)</label>
+                            <div class="profile-upload-container">
+                                <div class="profile-preview" id="reg-profile-preview">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="upload-controls">
+                                    <input type="file" id="reg-profile-pic" accept="image/*" class="file-input-hidden">
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                        onclick="document.getElementById('reg-profile-pic').click()">
+                                        <i class="fa-solid fa-camera"></i> เลือกรูปภาพ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">ยืนยันการสมัคร</button>
+                        <button type="button" id="go-to-login"
+                            class="btn btn-secondary btn-block mt-1">กลับไปหน้าล็อกอิน</button>
+                    </form>
+                    <div class="auth-scroll-hint" id="reg-scroll-hint">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <!-- Mobile Header -->
+            <div class="mobile-header glass">
+                <div class="brand" style="margin-bottom: 0; font-size: 1.2rem;">
+                    <img src="imageslogo/logocommuu.png" alt="Logo" style="width: 40px;">
+                    <span>ATTS Commu</span>
+                </div>
+                <button id="mobile-menu-toggle" class="btn btn-icon">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Overlay -->
+            <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+            <nav class="sidebar glass">
+                <div class="brand">
+                    <img src="imageslogo/logocommuu.png" alt="Logo"
+                        style="width: 70px; height: auto; margin-right: 10px;">
+                    <span>ATTS Commu</span>
+                </div>
+                <ul class="nav-links">
+                    <li class="active" data-page="home">
+                        <i class="fa-solid fa-house"></i>
+                        <span>หน้าหลัก</span>
+                    </li>
+                    <li data-page="dashboard" id="nav-dashboard">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <!-- <li data-page="my-borrowings">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>รายการยืมและจอง</span>
+                    </li> -->
+                    <li data-page="history" id="nav-history"><i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>ประวัติระบบ
+                            (ละเอียด)</span>
+                    </li>
+                    <li data-page="violation-list" id="nav-violation"><i class="fa-solid fa-file-circle-exclamation"
+                            style="color: #ff7675;"></i> <span>ใบแจ้งความผิด</span></li>
+                    <li data-page="damaged" id="nav-damaged">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>รายการชำรุด</span>
+                    </li>
+                    <li data-page="repair" id="nav-repair">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>แจ้งซ่อมพัสดุ</span>
+                    </li>
+                    <li data-page="members" id="nav-members"><i class="fa-solid fa-users-gear"></i>
+                        <span>จัดการสมาชิก</span>
+                    </li>
+                    <li onclick="runViolationSimulation()" id="nav-sim"
+                        style="margin-top: 1.5rem; border: 1px dashed #fdcb6e; background: rgba(253, 203, 110, 0.1); border-radius: 12px; cursor: pointer; padding: 10px;">
+                        <i class="fa-solid fa-flask" style="color: #fdcb6e;"></i> <span
+                            style="color: #fdcb6e; font-size: 0.8rem;">ปุ่มทดสอบจำลองระบบ</span>
+                    </li>
+                    <li onclick="syncDataToCloud()" id="nav-sync"
+                        style="margin-top: 0.5rem; border: 1px dashed #00b894; background: rgba(0, 184, 148, 0.1); border-radius: 12px; cursor: pointer; padding: 10px;">
+                        <i class="fa-solid fa-cloud-arrow-up" style="color: #00b894;"></i> <span
+                            style="color: #00b894; font-size: 0.8rem;">อัปโหลดข้อมูล Local ไป Cloud</span>
+                    </li>
+                </ul>
+                <div class="sidebar-scroll-hint" id="sidebar-scroll-down" title="เลื่อนลง">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="user-profile" style="padding: 1rem; border-radius: 16px; transition: background 0.3s;">
+                    <div class="user-avatar-container">
+                        <div class="user-avatar" id="user-sidebar-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="user-info">
+                        <span id="user-display-name">Admin</span>
+                        <small id="user-role">Administrator</small>
+                    </div>
+                    <div class="user-profile-bottom">
+                        <button id="logout-btn" class="btn btn-icon">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <header class="top-bar glass">
+                    <h2 id="page-title">หน้าหลัก</h2>
+                    <div class="actions">
+                        <button class="btn btn-primary btn-sm" onclick="window.renderPage('home')" id="back-home-btn">
+                            <i class="fa-solid fa-house"></i> กลับหน้าหลัก
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="refresh-btn">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div id="content-area" class="content-area">
+                    <!-- Dynamic Content Loaded Here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="borrow-modal" class="modal">
+        <div class="modal-layout"
+            style="display: flex; max-width: 950px; width: 95%; border-radius: 20px; overflow: hidden; background: transparent; box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
+            <!-- Sidebar Image (Outside the Form Window) -->
+            <div id="borrow-aside"
+                style="width: 360px; background: rgba(0,0,0,0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; border: 1px solid var(--glass-border); border-right: none;">
+                <div class="image-frame"
+                    style="width: 300px; height: 250px; border-radius: 12px; margin-bottom: 1.5rem; border: 2px solid var(--glass-border); background: rgba(0,0,0,0.2); overflow: hidden;">
+                    <img id="borrow-aside-img" src="" alt="Parcel Preview"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3 id="borrow-aside-name"
+                    style="text-align: center; color: #fff; margin-bottom: 0.5rem; font-size: 1.2rem;"></h3>
+                <span id="borrow-aside-model" class="badge badge-secondary"
+                    style="font-weight: 400; font-size: 0.85rem;"></span>
+            </div>
+
+            <!-- Main Modal Content -->
+            <div class="modal-content glass"
+                style="flex-grow: 1; margin: 0; border-radius: 0; width: auto; max-width: none; border-left: none;">
+                <div class="modal-header">
+                    <h3>ยืมพัสดุ</h3>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="borrow-form">
+                        <input type="hidden" id="borrow-item-id">
+                        <div class="form-group">
+                            <label>รายการที่เลือก</label>
+                            <input type="text" id="borrow-item-name" readonly
+                                style="background: rgba(108, 92, 231, 0.1); font-weight: 600;">
+                        </div>
+                        <div
+                            style="background: rgba(108, 92, 231, 0.05); padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 1.5rem;">
+                            <div class="form-group" style="margin-bottom: 1rem;">
+                                <label><i class="fa-regular fa-calendar-days"></i> วันที่ทำรายการ</label>
+                                <input type="date" id="borrow-date" required>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label><i class="fa-regular fa-clock"></i> เวลาที่เริ่ม</label>
+                                    <select id="borrow-start-time" required>
+                                        <option value="08:00">08:00 น.</option>
+                                        <option value="09:00">09:00 น.</option>
+                                        <option value="10:00">10:00 น.</option>
+                                        <option value="11:00">11:00 น.</option>
+                                        <option value="12:00">12:00 น.</option>
+                                        <option value="13:00">13:00 น.</option>
+                                        <option value="14:00">14:00 น.</option>
+                                        <option value="15:00">15:00 น.</option>
+                                        <option value="16:00">16:00 น.</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label><i class="fa-regular fa-clock"></i> ถึงเวลา</label>
+                                    <select id="borrow-end-time" required
+                                        style="background: rgba(108, 92, 231, 0.1); font-weight: 600;">
+                                        <option value="16:00" selected>16:00 น.</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group" id="asset-selection-group">
+                            <label>เลือกหมายเลขพัสดุ (Asset ID)</label>
+                            <div id="asset-selection-container" class="scroll-container grid-2">
+                                <!-- Checkboxes will be dynamically added here -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>จำนวนที่ต้องการ (มีอยู่: <span id="borrow-max-qty">0</span>)</label>
+                            <input type="number" id="borrow-qty" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-calendar-check"></i> วันที่คืน (คาดการณ์)</label>
+                            <input type="date" id="return-date" required>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                            <button type="submit" class="btn btn-primary">ยืนยันการยืม</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-damage-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>แจ้งพัสดุชำรุดใหม่</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="report-damage-form">
+                    <div class="form-group">
+                        <label>เลือกพัสดุที่ชำรุด</label>
+                        <select id="report-damage-item-select" required
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; background: rgba(0,0,0,0.2); color: white; border: 1px solid var(--glass-border);">
+                            <option value="">-- กรุณาเลือกรายการ --</option>
+                            <!-- Options will be added here -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>เลือกหมายเลขพัสดุ (Asset ID)</label>
+                        <div id="report-damage-asset-selection" class="scroll-container grid-2">
+                            <!-- Asset checkboxes will be added here -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>รายละเอียดความเสียหาย / สาเหตุ</label>
+                        <textarea id="report-damage-note" rows="2" placeholder="เช่น กระจกแตก, เปิดไม่ติด"
+                            required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-danger">บันทึกข้อมูลชำรุด</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking-modal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>จองห้องเรียน</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="booking-form">
+                    <input type="hidden" id="booking-room-id">
+                    <div class="form-group">
+                        <label>ห้องที่เลือก</label>
+                        <input type="text" id="booking-room-name" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>วันที่จอง</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>เวลาที่เริ่ม</label>
+                            <input type="text" id="booking-start-time" readonly
+                                style="background: rgba(108, 92, 231, 0.1);">
+                        </div>
+                        <div class="form-group">
+                            <label>สิ้นสุดเวลา</label>
+                            <input type="text" id="booking-end-time" readonly
+                                style="background: rgba(108, 92, 231, 0.1);">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea id="booking-note" rows="2"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">ยืนยันการจอง</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-member-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>เพิ่มสมาชิกใหม่</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-member-form">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>คำนำหน้า</label>
+                            <select id="add-mem-prefix" required>
+                                <option value="">--เลือก--</option>
+                                <option value="นาย">นาย</option>
+                                <option value="นาง">นาง</option>
+                                <option value="นางสาว">นางสาว</option>
+                                <option value="นจอ.">นจอ.</option>
+                                <option value="จ.ต.">จ.ต.</option>
+                                <option value="จ.ต.หญิง">จ.ต.หญิง</option>
+                                <option value="จ.ท.">จ.ท.</option>
+                                <option value="จ.ท.หญิง">จ.ท.หญิง</option>
+                                <option value="จ.อ.">จ.อ.</option>
+                                <option value="จ.อ.หญิง">จ.อ.หญิง</option>
+                                <option value="พ.อ.ต.">พ.อ.ต.</option>
+                                <option value="พ.อ.ต.หญิง">พ.อ.ต.หญิง</option>
+                                <option value="พ.อ.ท.">พ.อ.ท.</option>
+                                <option value="พ.อ.ท.หญิง">พ.อ.ท.หญิง</option>
+                                <option value="พ.อ.อ.">พ.อ.อ.</option>
+                                <option value="พ.อ.อ.หญิง">พ.อ.อ.หญิง</option>
+                                <option value="ร.ต.">ร.ต.</option>
+                                <option value="ร.ต.หญิง">ร.ต.หญิง</option>
+                                <option value="ร.ท.">ร.ท.</option>
+                                <option value="ร.ท.หญิง">ร.ท.หญิง</option>
+                                <option value="ร.อ.">ร.อ.</option>
+                                <option value="ร.อ.หญิง">ร.อ.หญิง</option>
+                                <option value="น.ต.">น.ต.</option>
+                                <option value="น.ต.หญิง">น.ต.หญิง</option>
+                                <option value="น.ท.">น.ท.</option>
+                                <option value="น.ท.หญิง">น.ท.หญิง</option>
+                                <option value="น.อ.">น.อ.</option>
+                                <option value="น.อ.หญิง">น.อ.หญิง</option>
+                                <option value="พล.อ.ต.">พล.อ.ต.</option>
+                                <option value="พล.อ.ท.">พล.อ.ท.</option>
+                                <option value="พล.อ.อ.">พล.อ.อ.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ชื่อ-นามสกุล</label>
+                            <input type="text" id="add-mem-fullname" maxlength="50" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="add-mem-username" maxlength="20" required>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="add-mem-password" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ยืนยัน Password</label>
+                            <input type="password" id="add-mem-confirm-password" maxlength="20" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>เบอร์โทร</label>
+                            <input type="tel" id="add-mem-phone" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="add-mem-email" maxlength="50" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>ตำแหน่ง</label>
+                            <input type="text" id="add-mem-position" maxlength="40" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ประเภทผู้ใช้งาน</label>
+                            <select id="add-mem-role" required>
+                                <option value="user">ครูผู้สอน</option>
+                                <option value="student">นักเรียนจ่าอากาศ</option>
+                                <option value="engineering">วิศวกร</option>
+                                <option value="comm_official">ข้าราชการแผนกสื่อสาร</option>
+                                <option value="admin">ผู้ดูแลระบบ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>แผนก/กรม</label>
+                            <input type="text" id="add-mem-dept" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>รูปโปรไฟล์</label>
+                            <div class="profile-upload-container small">
+                                <div class="profile-preview" id="add-mem-profile-preview">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="upload-controls">
+                                    <input type="file" id="add-mem-profile-pic" accept="image/*"
+                                        class="file-input-hidden">
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                        onclick="document.getElementById('add-mem-profile-pic').click()">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึก</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-member-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-pen"></i> แก้ไขข้อมูลสมาชิก</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-member-form">
+                    <input type="hidden" id="edit-mem-id">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>คำนำหน้า</label>
+                            <select id="edit-mem-prefix" required>
+                                <option value="">--เลือก--</option>
+                                <option value="นาย">นาย</option>
+                                <option value="นาง">นาง</option>
+                                <option value="นางสาว">นางสาว</option>
+                                <option value="นจอ.">นจอ.</option>
+                                <option value="จ.ต.">จ.ต.</option>
+                                <option value="จ.ต.หญิง">จ.ต.หญิง</option>
+                                <option value="จ.ท.">จ.ท.</option>
+                                <option value="จ.ท.หญิง">จ.ท.หญิง</option>
+                                <option value="จ.อ.">จ.อ.</option>
+                                <option value="จ.อ.หญิง">จ.อ.หญิง</option>
+                                <option value="พ.อ.ต.">พ.อ.ต.</option>
+                                <option value="พ.อ.ต.หญิง">พ.อ.ต.หญิง</option>
+                                <option value="พ.อ.ท.">พ.อ.ท.</option>
+                                <option value="พ.อ.ท.หญิง">พ.อ.ท.หญิง</option>
+                                <option value="พ.อ.อ.">พ.อ.อ.</option>
+                                <option value="พ.อ.อ.หญิง">พ.อ.อ.หญิง</option>
+                                <option value="ร.ต.">ร.ต.</option>
+                                <option value="ร.ต.หญิง">ร.ต.หญิง</option>
+                                <option value="ร.ท.">ร.ท.</option>
+                                <option value="ร.ท.หญิง">ร.ท.หญิง</option>
+                                <option value="ร.อ.">ร.อ.</option>
+                                <option value="ร.อ.หญิง">ร.อ.หญิง</option>
+                                <option value="น.ต.">น.ต.</option>
+                                <option value="น.ต.หญิง">น.ต.หญิง</option>
+                                <option value="น.ท.">น.ท.</option>
+                                <option value="น.ท.หญิง">น.ท.หญิง</option>
+                                <option value="น.อ.">น.อ.</option>
+                                <option value="น.อ.หญิง">น.อ.หญิง</option>
+                                <option value="พล.อ.ต.">พล.อ.ต.</option>
+                                <option value="พล.อ.ท.">พล.อ.ท.</option>
+                                <option value="พล.อ.อ.">พล.อ.อ.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ชื่อ-นามสกุล</label>
+                            <input type="text" id="edit-mem-fullname" maxlength="50" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>ชื่อผู้ใช้ (Username)</label>
+                            <input type="text" id="edit-mem-username" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>รหัสผ่านใหม่ (ระบุหากต้องการเปลี่ยน)</label>
+                            <input type="text" id="edit-mem-password" maxlength="20" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>เบอร์โทร</label>
+                            <input type="tel" id="edit-mem-phone" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="edit-mem-email" maxlength="50" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>ตำแหน่ง</label>
+                            <input type="text" id="edit-mem-position" maxlength="40" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ประเภทผู้ใช้งาน</label>
+                            <select id="edit-mem-role" required>
+                                <option value="user">ครูผู้สอน</option>
+                                <option value="student">นักเรียนจ่าอากาศ</option>
+                                <option value="engineering">วิศวกร</option>
+                                <option value="comm_official">ข้าราชการแผนกสื่อสาร</option>
+                                <option value="admin">ผู้ดูแลระบบ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>แผนก/กรม</label>
+                            <input type="text" id="edit-mem-dept" maxlength="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>รูปโปรไฟล์</label>
+                            <div class="profile-upload-container small">
+                                <div class="profile-preview" id="edit-mem-profile-preview">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="upload-controls">
+                                    <input type="file" id="edit-mem-profile-pic" accept="image/*"
+                                        class="file-input-hidden">
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                        onclick="document.getElementById('edit-mem-profile-pic').click()">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="repair-modal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>แจ้งซ่อมพัสดุ</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="repair-form">
+                    <input type="hidden" id="repair-item-id">
+                    <div class="form-group">
+                        <label>รายการ</label>
+                        <input type="text" id="repair-item-name" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>เลือกหมายเลขพัสดุ (Asset ID)</label>
+                        <div id="repair-asset-selection-container" class="scroll-container grid-2">
+                            <!-- Checkboxes will be dynamically added here -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>อาการที่พบ/สาเหตุ</label>
+                        <textarea id="repair-note" rows="3" required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">ยืนยันส่งซ่อม</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-item-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>แก้ไขข้อมูลพัสดุ</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-item-form">
+                    <input type="hidden" id="edit-item-id">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>รูปภาพพัสดุ</label>
+                            <div class="parcel-image-edit-container">
+                                <div id="edit-image-preview"
+                                    style="margin-bottom: 1rem; width: 100%; height: 200px; border-radius: 12px; overflow: hidden; border: 2px dashed var(--glass-border); display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.2); position: relative;">
+                                    <img src="" alt="Preview"
+                                        style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;">
+                                    <div class="no-image-placeholder"
+                                        style="text-align: center; color: var(--text-muted);">
+                                        <i class="fa-solid fa-image"
+                                            style="font-size: 3rem; display: block; margin-bottom: 0.5rem;"></i>
+                                        <span>ไม่มีรูปภาพ</span>
+                                    </div>
+                                    <button type="button" id="btn-delete-image" class="btn btn-danger btn-icon"
+                                        style="position: absolute; top: 10px; right: 10px; display: none; padding: 5px; width: 30px; height: 30px; border-radius: 50%;">
+                                        <i class="fa-solid fa-trash-can" style="font-size: 0.8rem;"></i>
+                                    </button>
+                                </div>
+                                <div class="upload-controls" style="display: flex; gap: 0.5rem;">
+                                    <input type="file" id="edit-image-file" accept="image/*" style="display: none;">
+                                    <button type="button" class="btn btn-secondary btn-sm btn-block"
+                                        onclick="document.getElementById('edit-image-file').click()">
+                                        <i class="fa-solid fa-camera"></i> เลือกรูปภาพใหม่
+                                    </button>
+                                </div>
+                                <input type="hidden" id="edit-image-data">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>รหัสสินทรัพย์</label>
+                            <input type="text" id="edit-asset-id" required>
+                            <label style="margin-top: 1rem;">ชื่อรายการ</label>
+                            <input type="text" id="edit-item-name" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>รุ่น-แบบ</label>
+                            <input type="text" id="edit-model">
+                        </div>
+                        <div class="form-group">
+                            <label>หมวดหมู่</label>
+                            <input type="text" id="edit-category" list="categories" required>
+                            <datalist id="categories">
+                                <option value="ชุดทดลอง">
+                                <option value="เครื่องมือวัด">
+                                <option value="บอร์ด/โมดูล/ส่วนประกอบ">
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label>จำนวนทั้งหมด</label>
+                            <input type="number" id="edit-total" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>พร้อมใช้งาน</label>
+                            <input type="number" id="edit-available" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ชำรุด</label>
+                            <input type="number" id="edit-damaged" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>หมายเหตุ</label>
+                        <textarea id="edit-remark" rows="2"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">ยกเลิก</button>
+                        <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Image Viewer Modal -->
+        <div id="image-viewer-modal" class="modal">
+            <div class="modal-content"
+                style="width: auto; max-width: 90%; padding: 1rem; position: relative; background: rgba(0,0,0,0.85);">
+                <span class="close-modal"
+                    style="position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; color: white;">&times;</span>
+                <img id="full-image" src="" alt="Full Image"
+                    style="max-width: 100%; max-height: 80vh; display: block; margin: 0 auto; border-radius: 10px;">
+                <div id="image-caption"
+                    style="text-align: center; margin-top: 1rem; color: white; font-size: 1.2rem; font-weight: 500;">
+                </div>
+            </div>
+        </div>
+        <!-- Violation Report Modal -->
+        <div id="violation-modal" class="modal">
+            <div class="modal-content"
+                style="width: 800px; padding: 0.5rem; background: white; color: black; max-height: 95vh; overflow-y: auto;">
+                <div id="violation-report-paper"
+                    style="padding: 3rem; background: white; min-height: 800px; position: relative; border: 1px solid #ddd; font-family: 'TH Sarabun PSK', 'Sarabun', sans-serif; font-size: 15pt;">
+
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <img src="items_images/garuda.jpg" alt="Garuda" style="width: 80px; margin-bottom: 1rem;">
+                        <h2 style="font-weight: 700; font-size: 20pt; margin: 0; color: #000;">ใบแจ้งความผิด</h2>
+                        <p style="margin: 0.5rem 0; font-size: 15pt;">บันทึกข้อความแสดงการละเมิดระเบียบการใช้งาน</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem; line-height: 32px; font-size: 15pt; color: #000;">
+                        <p style="margin-bottom: 0.5rem;"><strong>ส่วนราชการ:</strong> แผนกวิชาสื่อสาร
+                            กองการศึกษาโรงเรียนจ่าอากาศ</p>
+                        <p style="margin-bottom: 0.5rem;"><strong>ที่:</strong> <span id="v-booking-id-head"></span>
+                            &nbsp;&nbsp;
+                            <strong>วันที่:</strong> <span id="v-report-date-thai">-</span>
+                        </p>
+                        <p style="margin-top: 1rem;"><strong>เรื่อง:</strong>
+                            แจ้งการกระทำผิดระเบียบการใช้งานและขอให้ส่งคืนพัสดุ/ห้องเรียนทันที</p>
+                        <hr style="border: 0; border-top: 2px solid #000; margin: 1rem 0;">
+
+                        <p style="margin-bottom: 0.5rem;"><strong>เรียน:</strong> <span id="v-fullname">-</span></p>
+                        <p style="margin-bottom: 0.5rem;"><strong>ตำแหน่ง:</strong> <span id="v-position">-</span>
+                            &nbsp;&nbsp;
+                            <strong>สังกัด/ชั้นเรียน:</strong> <span id="v-dept">-</span>
+                        </p>
+
+                        <div style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="text-indent: 2.5rem; padding-bottom: 6px;">
+                                ตามที่ท่านได้ดำเนินการยืมพัสดุหรือจองใช้งานห้องเรียนของทางหน่วยงาน</div>
+                            <div style="padding-bottom: 6px;">พบว่ามีรายการที่เกินกำหนดระยะเวลาการส่งคืน ดังต่อไปนี้:
+                            </div>
+                        </div>
+
+                        <table
+                            style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; border: 1px solid #000; font-size: 14pt; line-height: normal; table-layout: fixed;">
+                            <thead>
+                                <tr style="background: #f1f2f6; text-align: center;">
+                                    <th style="border: 1px solid #000; padding: 6px 4px; width: 45px;">ลำดับ</th>
+                                    <th style="border: 1px solid #000; padding: 6px 4px; text-align: left;">รายการ/ห้อง
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 6px 4px; width: 120px;">หมายเลขพัสดุ
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 6px 4px; width: 120px;">กำหนดคืนเดิม
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 6px 4px; width: 100px;">เกินกำหนด</th>
+                                </tr>
+                            </thead>
+                            <tbody id="v-items-list">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+
+                        <div style="margin-bottom: 1rem;">
+                            <div style="text-indent: 2.5rem; padding-bottom: 6px;">บัดนี้
+                                ได้ล่วงเลยกำหนดเวลาส่งคืนตามที่ระบุไว้ข้างต้นมาแล้วมากกว่า ๒๔ ชั่วโมง</div>
+                            <div style="padding-bottom: 6px;">
+                                ซึ่งถือเป็นการละเมิดระเบียบการใช้งานของหน่วยงานอย่างร้ายแรง</div>
+                            <div style="padding-bottom: 6px;">
+                                ส่งผลให้ระบบทำการระงับสิทธิ์และออกหนังสือแจ้งฉบับนี้โดยอัตโนมัติ</div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="text-indent: 2.5rem; padding-bottom: 6px;">
+                                ๒. จึงเรียนมาเพื่อโปรดดำเนินการส่งคืนพัสดุ หรือดำเนินการทำเรื่องคืนการใช้ห้องเรียน ณ
+                            </div>
+                            <div style="padding-bottom: 6px;">สถานที่จัดเก็บ/เจ้าหน้าที่ผู้ดูแล
+                                **ทันทีที่ได้รับหนังสือแจ้งฉบับนี้**</div>
+                            <div style="padding-bottom: 6px;">หากท่านยังมิได้ดำเนินการภายในเวลาที่กำหนด
+                                ทางหน่วยงานขอสงวนสิทธิ์ในการพิจารณาดำเนินการตามมาตรการทางวินัยต่อไป</div>
+                        </div>
+
+                        <div
+                            style="margin-top: 4rem; margin-left: auto; margin-right: auto; width: 350px; text-align: center;">
+                            <p>ลงชื่อ..............................................................</p>
+                            <div style="margin: 0.5rem 0;">
+                                <img src="items_images/signature.jpg" alt="Signature" style="max-height: 100px;">
+                            </div>
+                            <p>( ........................................................... )</p>
+                            <p>เจ้าหน้าที่ผู้ดูแลระบบ</p>
+                        </div>
+
+                        <div
+                            style="margin-top: 3rem; font-size: 12pt; color: #666; text-align: center; border-top: 1px dashed #ccc; padding-top: 1rem;">
+                            ออกใบแจ้งเมื่อวันที่: <span id="v-report-date">-</span> | รหัสอ้างอิง: <span
+                                id="v-booking-id">-</span>
+                        </div>
+                    </div>
+
+                    <div
+                        style="padding: 1.5rem; background: #f1f2f6; border-radius: 0 0 28px 28px; display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button class="btn btn-secondary"
+                            onclick="const m=document.getElementById('violation-modal'); m.classList.remove('active'); m.style.display='none'; m.style.visibility='hidden';">ปิดหน้าต่าง</button>
+                        <button class="btn btn-primary" onclick="window.printReport()"><i class="fa-solid fa-print"></i>
+                            พิมพ์เอกสาร</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Profile Modal -->
+        <div id="my-profile-modal" class="modal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-address-card"></i> โปรไฟล์ของฉัน</h3>
+                    <button class="close-modal btn btn-icon"
+                        onclick="document.getElementById('my-profile-modal').classList.remove('active')"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="profile-detail-container card glass mt-1" style="text-align: center; padding: 2rem;">
+                    <div class="user-avatar" id="profile-modal-avatar"
+                        style="width: 120px; height: 120px; margin: 0 auto 1.5rem; border-width: 3px;">
+                        <i class="fa-solid fa-user" style="font-size: 3rem;"></i>
+                    </div>
+                    <h2 id="profile-modal-name" style="margin-bottom: 0.5rem; color: #fff;">-</h2>
+                    <div id="profile-modal-role-badge" style="margin-bottom: 1.5rem;">-</div>
+
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--glass-border);">
+                        <div class="info-group">
+                            <small
+                                style="color: var(--secondary-color); display: block; margin-bottom: 2px;">Username</small>
+                            <div id="profile-modal-username" style="font-weight: 600; color: var(--primary-color);">-
+                            </div>
+                        </div>
+                        <div class="info-group">
+                            <small
+                                style="color: var(--secondary-color); display: block; margin-bottom: 2px;">ตำแหน่ง</small>
+                            <div id="profile-modal-position" style="font-weight: 600;">-</div>
+                        </div>
+                        <div class="info-group">
+                            <small
+                                style="color: var(--secondary-color); display: block; margin-bottom: 2px;">เบอร์โทรศัพท์</small>
+                            <div id="profile-modal-phone" style="font-weight: 600;">-</div>
+                        </div>
+                        <div class="info-group">
+                            <small
+                                style="color: var(--secondary-color); display: block; margin-bottom: 2px;">อีเมล</small>
+                            <div id="profile-modal-email" style="font-weight: 600; font-size: 0.9rem;">-</div>
+                        </div>
+                        <div class="info-group" style="grid-column: span 2;">
+                            <small
+                                style="color: var(--secondary-color); display: block; margin-bottom: 2px;">แผนก/กรม</small>
+                            <div id="profile-modal-dept" style="font-weight: 600;">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions" style="margin-top: 1.5rem;">
+                    <button type="button" class="btn btn-secondary close-modal btn-block"
+                        onclick="document.getElementById('my-profile-modal').classList.remove('active')">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- My History Modal -->
+        <div id="my-history-modal" class="modal">
+            <div class="modal-content" style="max-width: 900px; width: 95%;">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> ประวัติการยืมและจองของฉัน</h3>
+                    <button class="close-modal btn btn-icon"
+                        onclick="document.getElementById('my-history-modal').classList.remove('active')"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body" style="max-height: 70vh; overflow-y: auto; padding-right: 0.5rem;">
+                    <div id="my-history-content">
+                        <!-- Content will be injected by JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-actions" style="margin-top: 1.5rem;">
+                    <button type="button" class="btn btn-secondary close-modal btn-block"
+                        onclick="document.getElementById('my-history-modal').classList.remove('active')">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="js/store.js?v=1.5"></script>
+        <script src="js/utils.js?v=1.5"></script>
+        <script src="js/render.js?v=1.5"></script>
+        <script src="js/handlers.js?v=1.5"></script>
+        <script src="js/app.js?v=1.5" defer></script>
+</body>
+
+</html>
